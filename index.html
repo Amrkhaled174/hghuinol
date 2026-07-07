@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل طلبات المتابعة - يوليو 2026</title>
+    <style>
+        :root {
+            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --bg: #000;
+            --card-bg: #121212;
+            --text: #fff;
+            --sec-text: #a8a8a8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background: var(--insta-gradient);
+            padding: 25px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+        }
+
+        h1 { margin: 0; font-size: 22px; font-weight: bold; }
+        .sub-header { font-size: 11px; opacity: 0.9; margin-top: 5px; }
+
+        .search-area {
+            width: 90%;
+            max-width: 600px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        #searchBox {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            background: #1e1e1e;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .stats { margin-bottom: 15px; font-size: 14px; color: var(--sec-text); font-weight: bold; }
+
+        .grid-container {
+            width: 95%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            padding: 10px 10px 60px 10px;
+        }
+
+        .user-card {
+            background: var(--card-bg);
+            border: 1px solid #262626;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .user-card:hover { border-color: #f09433; transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.5); }
+
+        .name { font-weight: bold; font-size: 15px; margin-bottom: 5px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .username { font-size: 11px; color: var(--sec-text); margin-bottom: 15px; display: block; font-family: monospace; }
+
+        .btn-stack { display: flex; flex-direction: column; gap: 6px; }
+
+        .btn {
+            text-decoration: none;
+            color: #fff;
+            background: var(--insta-gradient);
+            padding: 12px 5px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-ext { background: #2a2a2a; border: 1px solid #444; color: #ff9d5c; font-size: 10px; }
+
+        .btn:active { transform: scale(0.96); opacity: 0.8; }
+
+        @media (max-width: 480px) {
+            .grid-container { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+            h1 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>دليل طلبات المتابعة (تحديث يوليو 2026)</h1>
+    <div class="sub-header">بواسطة amr_khaled_07</div>
+</header>
+
+<div class="search-area">
+    <div class="stats" id="counter">جاري تحميل البيانات...</div>
+    <input type="text" id="searchBox" placeholder="ابحث باسم الشخص أو اليوزر..." onkeyup="doSearch()">
+</div>
+
+<div class="grid-container" id="mainGrid"></div>
+
+<script>
+    const allData = [
+        {n: "Èł_BÃDÃ🥷🏻", u: "ahmed_abu_zaid_2"},
+        {n: "Mohanad Aboda", u: "mohanadaboda"},
+        {n: "𝓔𝓼𝓵𝓪𝓶", u: "eslam.tarek_._"},
+        {n: "Youssef Farrag", u: "youssef_farrag.1"},
+        {n: "يوسف", u: "korbag_11"},
+        {n: "Hassan Wael", u: "hassan_wael12"},
+        {n: "𝓴𝓪𝓴𝓪𝓼𝓱𝔂", u: "mavmoud___0o"},
+        {n: "Hima Rizk", u: "hima.778899"},
+        {n: "𝒵𝒾𝒶𝒹🤴🏻", u: "____diesel______"},
+        {n: "Yousef Montasser", u: "montasser_yousef"},
+        {n: "🥷", u: "toxic_algerie"},
+        {n: "ℰ𝓁-ℯ𝓍ℴ🥶", u: "mmazenashraf"},
+        {n: "الجنـــــايني؟ 🥷🏻", u: "youssef_elganyny_2"},
+        {n: "عُــمّــرْ💫", u: "xx_so0nic_xx"},
+        {n: "𝐸𝑙𝑝𝑟𝑖𝑛𝑠🪐", u: "mahmoud_elprins1"},
+        {n: "Omar Ahmed", u: "o_m_a_r_.xx"},
+        {n: "EL DOMA ☝🏻", u: "adam_kadre"},
+        {n: "Ahmed Fouad", u: "ahmedfouad656"},
+        {n: "Hamada Mido", u: "xx_hamada_mido_xx"},
+        {n: "Ziad Elgayar", u: "ziad.elgayar.165"},
+        {n: "Mohamed Yasser", u: "mohamed_yasser405"},
+        {n: "𝐄𝐥𝐠𝐫𝐚𝐲𝐡𝐲", u: "_ahmed__ebrahim1"},
+        {n: "HonDa 🦅", u: "mohanad__samer"},
+        {n: "🐍", u: "ahmeed__tarek", l: "https://www.tiktok.com/@boo__ska"},
+        {n: "سآلُم آلُفَحٍلُہ🤴🏻", u: "salem.elfahla"},
+        {n: "Blal Elsaid Mostfa", u: "belalelsaid844"},
+        {n: "Justt Mohanad", u: "elhoondaa_"},
+        {n: "Yousef Ali", u: "yousef_ali211"},
+        {n: "abdalla.", u: "_abdalla_ashrafff_"},
+        {n: "Ali", u: "lol_3lii"},
+        {n: "حموده", u: "yahiaalaaaa"},
+        {n: "𝑇𝐸𝐹𝐴\"🥰", u: "xx__t_e_f_a__xx"},
+        {n: "Zeyad Shahata", u: "zeyad_shahata"},
+        {n: "Ahmed Gamal", u: "pas506ha"},
+        {n: "Eyad Yasin", u: "eyad_yasin1"},
+        {n: "Abdalah", u: "abosliem_1"},
+        {n: "🦅", u: "morax_47"},
+        {n: "Mohand Eslam", u: "mohandeslamm"},
+        {n: "محمد يوسف", u: "mohamed__yosef111_"},
+        {n: "Momen", u: "momen21026"},
+        {n: "𝕄𝕒5𝕝𝕠𝕦𝕗🦅", u: "youssef_maklhouf"},
+        {n: "", u: "hsnr_x"},
+        {n: "elgariehy", u: "hassan_elgariehey"},
+        {n: "Seif Ghonim", u: "g_h_o_n_i_m"},
+        {n: "Moamen Elgzzar", u: "moamenelgzzar"},
+        {n: "Youssef Khlil", u: "you_khlil.5"},
+        {n: "البـُــودِا", u: "abdalluh.el3gamy15"},
+        {n: "Mahmoud Al-Khudairy", u: "mahmoud_al_khudairy"},
+        {n: "Mostafa Elshikh", u: "mostafa_elsheikh120"},
+        {n: "Mohamed Salah", u: "moohamed_salah7_thabet_22"},
+        {n: "Karim Hassan", u: "karimhassan840"},
+        {n: "Nour Fawzy", u: "nournour77x"},
+        {n: "mo7med_elsakaa✨", u: "mo7medelsakaa"},
+        {n: "Ahmed Medhat", u: "ax_a_h_m_e_d_xa"},
+        {n: "ELSHRKAWY🇦🇷", u: "youssef__saleh__2"},
+        {n: "Youssef Mosad", u: "youssef_mos3add"},
+        {n: "Ali Elweshahe", u: "3mk_elwesho"},
+        {n: "Fares Adel", u: "faresadel246"},
+        {n: "omar khaled ⭐️", u: "omar_khaledx_x"},
+        {n: "User", u: "boody___naserr"},
+        {n: "Yusuf Sheha", u: "mr_yousif_sheha___"},
+        {n: "𝐌|𝐊", u: "mohamed_khalid__77"},
+        {n: "مرٍۆآن آلُحٍدِيَدِيَ ☝🏻", u: "ebn___el7adidy"},
+        {n: "User", u: "omar_waleed.14"},
+        {n: "𝕁𝕠𝕠.𖤍", u: "youssef_3maad_"},
+        {n: "Ahmed Abdelrehem", u: "abdelrehem.exe"},
+        {n: "لُؤَيّ قَلْوِينَه🖤", u: "loayklawina1"},
+        {n: "Abdelrhman Waleed", u: "aboozaidd._"},
+        {n: "Basel elkastn", u: "basel_elkastn_22"},
+        {n: "Youssef elfekyy", u: "yousssef_elfekky00"},
+        {n: "Elsayed Khaled", u: "elsayedkhaled32", l: "http://68491397529223.sarhne.com"},
+        {n: "Zaid Nabil", u: "zaidn6685"},
+        {n: "𝑩𝒆𝒍𝒐 𝒂𝒉𝒎𝒆𝒅", u: "7_belo_islam_"},
+        {n: "𝐀 𝐁 𝐎 𝐄 𝐋 𝐌 𝐆 𝐃 🦁", u: "momen_ali0"},
+        {n: "𝐎ᴍᴀʀ 𝐀ɢʟ𝐀𝐀ɴ 🕷️", u: "omar_aglaan7"},
+        {n: "Ahmed Samer", u: "ahmedsamerzaki.ae"},
+        {n: "Amr Abdo", u: "_3mr_abdo_"},
+        {n: "Mahmoud Elezapy", u: "mahmoudelezapy._"},
+        {n: "Khaled Kamal", u: "khaledkamal4344"},
+        {n: "Mohamed Nofal", u: "mohamed_nofal236"},
+        {n: "Aly Wael", u: "aalywaaell"},
+        {n: "ELHARM✌️", u: "abdelrhman_elsayed253"},
+        {n: "نِجـم", u: "mouaz_negm"},
+        {n: "private_momo", u: "pv.m026"},
+        {n: "Mohamed Gamal", u: "gemey_123_"},
+        {n: "Youssef Mohamed", u: "youssef6211mohamed"},
+        {n: "𝕪𝕠𝕦𝕤𝕤𝕖𝕗 𝕜𝕒𝕞𝕒𝕝", u: "el_goo_788"},
+        {n: "🦅", u: "mohamed_baher10"},
+        {n: "Tito Hagag", u: "tito.hagag"},
+        {n: "Khaled Waleed", u: "khaled_walid_mostafa"},
+        {n: "Mezo Mehany", u: "mezo_mehny"},
+        {n: "ℍ𝕒𝕤𝕤𝕒𝕟 𝕖𝕝𝕞𝕠𝕘𝕪", u: "hassan_elm0gy"},
+        {n: "Mohamed Elbaradey", u: "mohamed.abdelsalem_elbaradey1"},
+        {n: "Abdlrahman Sameh", u: "abdlrhamansameh"},
+        {n: "Mostafa Hammad", u: "mostafa_25_hammad"},
+        {n: "̶A̶̶h̶̶m̶̶e̶̶d̶", u: "ahmed__.shalaby"},
+        {n: "Amr Rabi", u: "amrrabi6"},
+        {n: "Adel Salem", u: "dawla___1"},
+        {n: "F", u: "pv.fadyy69"},
+        {n: "بودا🦂", u: "abdelrahmen_eldawody"},
+        {n: "ٌمُـــﺣً𓂀ـمٌـــــد", u: "901__mohamedsalaho"},
+        {n: "𝑭𝑨𝑫𝒀", u: "x__f_a_d_y__2007__x"},
+        {n: "Youssef Elkomy", u: "youssef.elkomy.007"},
+        {n: "Emad Mohammad", u: "emadmohammad281"},
+        {n: "Mohamed Hassan", u: "mohamed_behary_"},
+        {n: "Saad M Ziada", u: "saadmziada"},
+        {n: "Ziad Yehya", u: "ziad_yehya11"},
+        {n: "Osama Elsayed", u: "osama_elsayed2"},
+        {n: "Abd Elrahman Bahnous", u: "body_bahnous"},
+        {n: "Beshoy Fawzy", u: "be4oo_fawzy4"},
+        {n: "abrahem basala☝️", u: "abraham_basala"},
+        {n: "Fares Elhoseny", u: "fares_elhoseny11"},
+        {n: "Fady🖤", u: "fadyamanowel"},
+        {n: "Mohamed Gamal", u: "mohaamed_1g"},
+        {n: "𝒵𝒾𝔞𝒹 | زٻۧــٰٱ̍د", u: "ziad___shaheen"},
+        {n: "Omar Alhlwany", u: "omar_al7lwany"},
+        {n: "𝔸ℍ𝕄𝔼𝔻 𝔸𝕃𝕀 🖤", u: "__ahmedali5__"},
+        {n: "Shawky", u: "shaw.ky225"},
+        {n: "﮼زوز♥️🔥", u: "ahmed_elzanatyy132"},
+        {n: "Abdelrhman Ayman", u: "abdellrhmanayman"},
+        {n: "𝟏𝟎“", u: "a7med7ossvm"},
+        {n: "Ahmed", u: "ahmed_farhat224"},
+        {n: "عَبُّودْ", u: "ahmed_abo0ud"},
+        {n: "Kareem", u: "kareem.ssoliman"},
+        {n: "لِ‌يَّ؏َ", u: "ali__mowafy"},
+        {n: "Mohamed Eslam", u: "mohamedeslam130"},
+        {n: "Mohamed Hossam", u: "el7oss_0"},
+        {n: "🥀", u: "_.secretbvody._"},
+        {n: "Nasr Eldien Akram", u: "nasr_eldien_akram"},
+        {n: "Adham Salama", u: "adham.salama.7568"},
+        {n: "Ahmed Mohamd", u: "ahmedmohamed._.66"},
+        {n: "🖤", u: "bassem___________"},
+        {n: "Omar Hewedy", u: "__hewedy"},
+        {n: "𝖍\"", u: "hamza_mohameddd_"},
+        {n: "User", u: "omartamer8_"},
+        {n: "𝑺𝒆𝒊𝒇 𝑬𝒍𝒅𝒆𝒆𝒏", u: "seif.eldeenmagdy"},
+        {n: "عَــٓـلْــَٓـِىِْ", u: "alishwaala"},
+        {n: "Ayman Samy", u: "ayman_khodier"},
+        {n: "Mohamed ashraf", u: "mohamed_ashraf_elbadwey"},
+        {n: "Anas Elbasiouny", u: "anas_elbasiouny"},
+        {n: "Ahmad", u: "ahmadabdo_0"},
+        {n: "عَــلِيِّ", u: "alii_amr_14"},
+        {n: "User", u: "ahmed_moktar_989"},
+        {n: "Ømãr Elsayed", u: "_3mar_2lsayed__56"},
+        {n: "Titø Ëłbâž", u: "elbaz_tito"},
+        {n: "Toma ⭐️", u: "ahmed_hatem2222"},
+        {n: "Ahmed Temraz", u: "a7med_temrazz11"},
+        {n: "Omar ElGhareeb", u: "riizzzk_"},
+        {n: "Mohamed saber", u: "medo_x30"},
+        {n: "Mohamed Ayman", u: "plv.mohamed"},
+        {n: "Ahmed Hasan", u: "ahmed_ha3en0"},
+        {n: "Omar Ramadan", u: "__omarramadan"},
+        {n: "Mohamed Deghaidy", u: "_eldeghedy_"},
+        {n: "User", u: "adham_7elmy_"},
+        {n: "Omar 3braze2", u: "omar_3braze2"},
+        {n: "يِ", u: "lifewithyehia"},
+        {n: "🌟", u: "mosv_mohamed"},
+        {n: "Youssef Mohsen", u: "_yosevf_"},
+        {n: "Mohamed Elsayed Moussa", u: "mohamed_moussa_83"},
+        {n: "𝐀𝐡𝐦𝐞𝐝 𝐡𝐞𝐰𝐚𝐥𝐚", u: "ahmed__hewalaa"},
+        {n: "Omar Dosoky", u: "omar_eldosoky99"},
+        {n: "Youssef Reda", u: "yousssefredaaa", l: "https://ngl.link/yousssefredaaa"},
+        {n: "Mostafa Mohamed", u: "sa._.mostafa._.sa"},
+        {n: "Ķëřols Hosny", u: "kerols.hosny.12"},
+        {n: "Mohamed Yasser", u: "mohameddyasseer"},
+        {n: "Youssef Ahmed", u: "youssef_aahhmedd"},
+        {n: "عٍبَدِآلُِلُِهـ محٍمدِ", u: "abdallah_khalil11"},
+        {n: "Mohamed Atef", u: "mohamedatef16568"},
+        {n: "يوسف شعبان", u: "ywsfshbn3754"},
+        {n: "𝓜𝓑 ♠️", u: "m99bassala"},
+        {n: "Youssef Ayman", u: "youssefayman298", l: "https://twet.link/yousefayman1"},
+        {n: "🐆", u: "__ahmed_mohamed1_"},
+        {n: "𝐸𝑙 𝐻𝑜𝑑ℎ𝑜𝑑🦅", u: "el_joh_1"},
+        {n: "Youssef", u: "youssef_shahata__"},
+        {n: "mohamed", u: "abu_omar127"},
+        {n: "<FARES>🦅", u: "_k_a_h_r_a_p_a_11"},
+        {n: "elarby", u: "elarby976"},
+        {n: "ibrahim fayad🕊️", u: "ibrahim_fayad__"},
+        {n: "Sief Mohamed", u: "sief_mohamed.17"},
+        {n: "Mody Fouad", u: "cr7__mody5621"},
+        {n: "Youssef Alaa", u: "1_j_oo_"},
+        {n: "Ahmed Said", u: "ahmed_said_zz7", l: "https://www.tiktok.com/@ahmedsaid_zz"},
+        {n: "Marwan Abo El Hassan", u: "_marwan_71"},
+        {n: "Ziad Atef", u: "zizzo_atef"},
+        {n: "Youssef Elkholy", u: "youssef.elkholy16"},
+        {n: "Zeyad Ahmed", u: "zeyadahmed_abed"},
+        {n: "mazen ☄️", u: "mazenkareem928"},
+        {n: "Eyad Basel", u: "_eyad_basel"},
+        {n: "Zyad Sokkaria", u: "sokkariaa"},
+        {n: "ᴍᴏʜᴀᴍᴇᴅ ᴛᴀʀᴇᴋ", u: "tarek_23x"},
+        {n: "🐆", u: "___ahmedmohamed1__"},
+        {n: "User", u: "zyadbasiony____75___"},
+        {n: "Ahmed Hossam", u: "ahmedhossam2712"},
+        {n: "Omar Mansour", u: "omarrr_mansourrr"},
+        {n: "Mohamed Mansour", u: "mohamed_abo_gomaa_1"},
+        {n: "Ahmed Nabih", u: "ahmed_beboo5"},
+        {n: "Ahmed Elkenany", u: "ahmed.elkenany100"},
+        {n: "زِيَـــادْ عِصَـــام", u: "xx_zeyad_esam_x"},
+        {n: "Mohamed Abass", u: "mohamed_abass102"},
+        {n: "Mohamed A Saad", u: "mo7ammed._.saad"},
+        {n: "Nour Khaled", u: "nour_khaled_98", l: "https://ngl.link/nxx85984"},
+        {n: "Abdo Abd El-ghany", u: "bido_abdelghany"},
+        {n: "Eslam Sahlab", u: "esl.am6943"},
+        {n: "🀄️", u: "sohagy_9"},
+        {n: "Ziad Zekry", u: "zizo_zekry"},
+        {n: "youssef", u: "yovssef_1"},
+        {n: "Adam Eslam", u: "adam_eslam18"},
+        {n: "Omar Khattab", u: "omarkhattab_11"},
+        {n: "Mohamed Hussien", u: "elhoos11"},
+        {n: "𝓜𝓔𝓢𝓑𝓐𝓗🤪", u: "boodymesbah77"},
+        {n: "Adham Osman", u: "adham_osman__168"},
+        {n: "Eyad Ali Soliman", u: "eyad_ali_soliman"},
+        {n: "🇪🇬/🇹🇷", u: "e_y_a_d_h_a_n_y"},
+        {n: "Ahmed Emad", u: "ahm__7____"},
+        {n: "Yassean abo samra", u: "yassean_abo_samra125"},
+        {n: "Omar Farghaly", u: "m_i_r_o_o__"},
+        {n: "Mohamed osama", u: "mohamed____osame"},
+        {n: "Hassan Ahmed", u: "hassan_ahmed_9081"},
+        {n: "KareemReda Ali", u: "karim__reda__303"},
+        {n: "🦅𝐌𝑶𝑯𝑨𝐌𝑬𝑫", u: "shrif9024"},
+        {n: "محمد شادي", u: "m.shady___2010"},
+        {n: "Mohamed Elsaka", u: "mhamedelska"},
+        {n: "محمد", u: "mo7amed_shabana"},
+        {n: "تَيِّم", u: "taiieem"},
+        {n: "Omar Abdalla", u: "omar.abdalla.3517"},
+        {n: "lamora", u: "lamar_amro22"},
+        {n: "احـمـد حـسـام🐺", u: "7_elhoss"},
+        {n: "Mohamed Abdalnasser", u: "_3bdalnasser_"},
+        {n: "Ahmad Abo Elzalf", u: "abo3lzalf"},
+        {n: "Abdelrahman Elezaby", u: "elezaby_sw"},
+        {n: "Hassan Elseyad", u: "hasenelseyed"},
+        {n: "Ahmed Mansour", u: "ahmedmanss50"},
+        {n: "ahmed fayad", u: "ahmed_.fayad"},
+        {n: "Mohamed Hany", u: "mohamed.elkelanyyy"},
+        {n: "Omar Mohamed", u: "omermohamed235"},
+        {n: "omar_samra", u: "omarr_samra"},
+        {n: "User", u: "maz.enahmed20"},
+        {n: "Abdelrhman Abdulaziz", u: "abdelrhman_abdulaziz1"},
+        {n: "Youssef Elsheikh", u: "youssefelsheikh4"},
+        {n: "Ahmed reda", u: "ahmed_red.21"},
+        {n: "𝙵𝚊𝚛𝚎𝚜🃏", u: "fares.7ossam"},
+        {n: "Jimmy 🦅", u: "gamal_khaled23"},
+        {n: "Saleh esmat", u: "saleh_esmatt"},
+        {n: "Mohamed Elkholey", u: "mohamedd_elkholey_1"},
+        {n: "Yehya Aly", u: "yehyaaly06"},
+        {n: "Etman Abdelrazik", u: "etmanabdelrazik_8"},
+        {n: "Atef Elhamy", u: "atef_elhamy_73"},
+        {n: "Youssef elsaify", u: "yousef_elsaify"},
+        {n: "Sanabary ✨", u: "mohamed__elsanabary"},
+        {n: "Mohamed Nasser", u: "7amo_elshafei"},
+        {n: "𝑨𝒎𝒎𝒂𝒓. 𝑨𝒔𝒉𝒓𝒂𝒇", u: "ammar.ashraf.7798"},
+        {n: "•AHMED•🤩", u: "ahmedtamer85_45"},
+        {n: "Ahmed M. Tawfek", u: "ahmed_tawfik_21"},
+        {n: "𝑲𝒂𝒓𝒊𝒎 𝑻𝒂𝒎𝒆𝒓", u: "thekimor1"},
+        {n: "Yousef Nofal", u: "0_yousef_nofal"},
+        {n: "Omar Mohmed", u: "omar_3moh"},
+        {n: "Yossf Hisham", u: "yossef_fayed0"},
+        {n: "Yasser Goudaa", u: "yassergouda7"},
+        {n: "يَۆسْفَ آلُعٍلُآۆيَ", u: "youssef.el3alawy"},
+        {n: "Medhatmohamed🖤", u: "mody_elshawa_"},
+        {n: "Mohanad sallam", u: "mohanad_sallam25"},
+        {n: "✪𝐀𝐇𝐌𝐄𝐃 𝐒𝐀𝐌𝐄𝐇✪", u: "ahmed_sameh.19"},
+        {n: "𝐇𝐄𝐒𝐒𝐄𝐍 𝐌𝐎𝐊𝐇𝐋𝐈𝐒", u: "hessenmokhlis_"},
+        {n: "Youssef Hegazy", u: "j0eee2o2o"},
+        {n: "🐺", u: "marawanm.z", l: "https://snapchat.com/t/evdjCvKh"},
+        {n: "Sultan Eldeeb", u: "sultaneldeeb", l: "https://sultanAhmed22.sarhne.com"},
+        {n: "𝟑𝒐𝒎𝒅𝒂", u: "ahmed_emad_afifi"},
+        {n: "Magdy Elabasy", u: "magdyel3abasy"},
+        {n: "𝑬𝒍𝒔𝒉𝒆𝒓𝒃𝒆𝒏𝒚", u: "abdelrhman_elshrbeny66"},
+        {n: "Karim Shawky", u: "karim_shawky_22"},
+        {n: "Himon⚡️", u: "mohimen_mohsen"},
+        {n: "mahmoud hatem", u: "mahmoudwidar_"},
+        {n: "Youssef Fahmy", u: "youssif_fahmy"},
+        {n: "Kareem Sanabary", u: "kareemsanabary_120"},
+        {n: "𝔂𝓸𝓼𝓲𝓯", u: "youseef_lehata"},
+        {n: "MOHAB", u: "mohab_mohamed44"},
+        {n: "Mohamed Amr", u: "mohamed.a_m_r"},
+        {n: "𝥷𝥷", u: "joo_mkram19"},
+        {n: "Ayman Diab", u: "ayman_diab_14"},
+        {n: "𝕄𝕒𝕙𝕞𝕠𝕦𝕕 𝕤𝕒𝕝𝕒𝕙", u: "mahmoudsalah.17"},
+        {n: "User", u: "_adamnazmy"},
+        {n: "Abdelrahman mashaly", u: "abdelrahman._mashaly"},
+        {n: "Omar Mahdy", u: "omar.mahdy.9041"},
+        {n: "Mohamad Abdullah", u: "mohamedabdallah5611"},
+        {n: "عـيـسـى\"", u: "youssef_eissa_0"},
+        {n: "Abdlla Mohamed", u: "big_bodazz"},
+        {n: "⚜ ℤ𝕚𝕒𝕕 𝔸𝕕𝕒𝕞 ⚜", u: "ziad_adam47"},
+        {n: "Jaffar O Fares", u: "jaefar._fares"},
+        {n: "mohhammed🦅", u: "mohamed_magdy_17", l: "http://tiktok.com/@manga_501"},
+        {n: "Mazen Rayan", u: "its_mezo6"},
+        {n: "𝒁", u: "zeyad_mhran_1"},
+        {n: "Omar Makarem", u: "omar_makarem_"},
+        {n: "Youssef Hassanein", u: "youssefhassanein5"},
+        {n: "🇹🇷⚽️", u: "ali_mohamed__001"},
+        {n: "𝘼", u: "___gizawy___"},
+        {n: "Ali Ashraf", u: "aliashraf259ascii"},
+        {n: "Youzz", u: "youssef.mohamed_y"},
+        {n: "Adel Talaat", u: "adeltalaat.12"},
+        {n: "Youssef Qenawy", u: "youssef_qenawy"},
+        {n: "Fares Hamed", u: "fares.hamed23"},
+        {n: "Eyad Waleed", u: "eyad_waleed707"},
+        {n: "ELKATATNY", u: "abdelrahman.elkatatny"},
+        {n: "Mohammad Fweila", u: "mohammadfweila"},
+        {n: "𝑀𝐴𝐻𝑀𝑂𝑈𝐷🤴🏻", u: "__mahmoud__sherif"},
+        {n: "777", u: "_ahmed.shvdy_"},
+        {n: "🦂", u: "ahmed__elrefa3y_"},
+        {n: "👸🏻🪬", u: "1_1_ii_1_1"},
+        {n: "Mohamed Ahmed", u: "mohamed_badr876"},
+        {n: "Ꭺ.ᎪΝᏔᎪᎡ", u: "a7med.anwar.0"},
+        {n: "𝐌𝐨𝐡𝐚𝐧𝐝 𝐖𝐚𝐧𝐞𝐫", u: "mohandwaner"},
+        {n: "𝕬𝖍𝖒𝖊𝖉 𝖄𝖆𝖘𝖘𝖊𝖗", u: "lil._.yasso"},
+        {n: "🅺🸸🅼🅾", u: "mohamed_kamal.1.0"},
+        {n: "🦁", u: "eyad.waelll"},
+        {n: "Ahmed Hisham", u: "__el2tsh__"},
+        {n: "𝓼𝓮𝓲𝓯𝓮𝓵𝓭𝓲𝓷🌟", u: "se_19if"},
+        {n: "Yousef Mansy", u: "yousef_mansy2008"},
+        {n: "𝔈𝖑𝖉𝖔𝖓𝖌𝖔𝖑", u: "yousef.ayman_15"},
+        {n: "Ahmed Walid", u: "ahmvd_walid"},
+        {n: "A/G", u: "elgemyy122"},
+        {n: "𝗘𝗹𝗺𝗼𝗴𝘆𝘆", u: "youssefelmogy_"},
+        {n: "Elgendy", u: "youssef_elgendy7", l: "https://ngl.link/youssef_elgendy72"},
+        {n: "حَـــِازَم", u: "7azemrrashwan__77"},
+        {n: "Saif Shleel", u: "saifshleel"},
+        {n: "mahmoud&abonile", u: "mahmoudabonile"},
+        {n: "Mohamed", u: "mohamad_128n"},
+        {n: "Ahmed Hazem", u: "ahmed_hazem330"},
+        {n: "﮼بلال الضبع🤍", u: "___belalmohamed___"},
+        {n: "Eslam Abd elhady", u: "eslam_abd_elhadi"},
+        {n: "Yousef Arbany", u: "youssef_arbany56"},
+        {n: "مُهَنْد", u: "mohandd__14"},
+        {n: "𝒀𝒂𝒔𝒖𝒇 𝒆𝒛𝒛", u: "youssef_aboelezz15"},
+        {n: "O|A🐆", u: "omarahmedbehery16"},
+        {n: "Ahmed Nabil", u: "ahmed_nabil22102"},
+        {n: "Mahmoud Hazem", u: "mahmoud.hazem_"},
+        {n: "Adam_medhat", u: "adam_medhat55"},
+        {n: "عمر", u: "omar_nada77"},
+        {n: "Yousef A Hassan", u: "joo_g78"},
+        {n: "Abdelrahman Elnayb", u: "_abdelrahman___elnayb", l: "https://www.threads.net/@_abdelrahman___elnayb"},
+        {n: "Adham Eldahy", u: "adham_eldahy_"},
+        {n: "Yøussef🤴", u: "_.elrefa3y._"},
+        {n: "👷", u: "youssefkhames_"},
+        {n: "youssef.alperns0", u: "youssef.alperns0"},
+        {n: "𝕄𝕠𝕙𝕒", u: "ahmed__3wad__"},
+        {n: "Ziad A Saad", u: "ziad_saad_55"},
+        {n: "Zeyad Riffat", u: "zeyad_riffatt"},
+        {n: "𝑯𝒆𝒎𝒂𝒂⭐️", u: "ibrahim__mohamed33"},
+        {n: "𝐋𝐢𝐬𝐡𝐨𝐨𝐨", u: "mohamed_lashin_53"},
+        {n: "𝑀𝐸𝐷𝐻𝐴𝑇", u: "_2lhawaryy"},
+        {n: "Ahmed Abd Alnaby", u: "m7ndoooo"},
+        {n: "Ahmed Elmedo", u: "ahmed__medoo_11"},
+        {n: "Mahmoud el-said", u: "mahmoud_said221"},
+        {n: "Ahmed Elkot", u: "ahmed_elkot_111"},
+        {n: "𝑀𝐴𝐸 👻", u: "mohamed.elelidy"},
+        {n: "♤", u: "mahmoud_eltantawy19"},
+        {n: "Yousef Afifi", u: "yousef.afifi1"},
+        {n: "Abdelrahman Ayman", u: "abdelrahman_ayman_elghdban"},
+        {n: "Abd Elmonem Hany", u: "elbooda_7"},
+        {n: "يوسف", u: "00_yosseuf.elharby"},
+        {n: "🥶", u: "omar_elgyar_", l: "https://www.snapchat.com/add/omar_elgyar1"},
+        {n: "Kareem Fekry", u: "kareemfekry20"},
+        {n: "Mohamed Ebrhiam", u: "mohamed.ebrham"},
+        {n: "ᴏᴍᴀʀ", u: "omar.mousaa_"},
+        {n: "Mohamed Sabry", u: "mohamed.__.sabry_"},
+        {n: "🏎️", u: "_zsherif_"},
+        {n: "يوسف", u: "_joeeo"},
+        {n: "Zeyad abdelwahab", u: "zezo_abdelwahab"},
+        {n: "ahmedelesaily", u: "elesaily_1"},
+        {n: "FARES 🦅", u: "frslsyd3530"},
+        {n: "Omar tamerr", u: "omartamer_111"},
+        {n: "Yahia Walid", u: "yahiawalid73"},
+        {n: "Khaled Shalaby", u: "khaledshalaby_17"},
+        {n: "Dr. Mohamed Gaafar", u: "ga3f0r"},
+        {n: "Mohamed Essam", u: "mo7amed_3ssam_10"},
+        {n: "Yousef Kareem", u: "xx_yousef__kareem_xx"},
+        {n: "Zyad Ayad", u: "_zyad_elsweedy", l: "https://twet.link/zyadelsweedy"},
+        {n: "✈︎", u: "mazen_tmmam"},
+        {n: "Ahmed Salem", u: "ahmed_salem211"},
+        {n: "Ahmed Lotfy", u: "ahmed_lotfy18"},
+        {n: "🐺", u: "ahmad__elsayedd"},
+        {n: "عــمــر 🦂", u: "omar._.salahh"},
+        {n: "ZYAD ElDAWOUDY", u: "ziad.eldawoudy_lilz"},
+        {n: "Mustafa Elaraby", u: "_mustafaelaraby", l: "https://ngl.link/mustafaelaraby1"},
+        {n: "Hosny Hatem", u: "7oss_hatem", l: "https://ngl.link/7oss54587"},
+        {n: "User", u: "mostafa._.mohamed21"},
+        {n: "Mostafa Eslam", u: "m0stafa._.eslam"},
+        {n: "عَادل", u: "_adeltaha_", l: "https://snapchat.com/t/2jOqHB3M"},
+        {n: "Ahmed Adel", u: "ahmed7296adel"},
+        {n: "𝓩𝓲𝓪𝓭", u: "ziaaadwaliid", l: "https://t.snapchat.com/I6y3uayI"},
+        {n: "Moon", u: "moon_prv_7"},
+        {n: "𝐆𝐀𝐋𝐀𝐋 𝐌𝐎𝐇𝐌𝐄𝐃 🪬", u: "galal_mohmed_123"},
+        {n: "Abdullah ElShazly", u: "abdullahhamdmohammedelshazly"},
+        {n: "Mohamed T. Atout", u: "_mohamed_3t3ut_"},
+        {n: "Ahmed_maher22", u: "ahmedd__maher22"},
+        {n: "Seifoo", u: "seif_sleman_"},
+        {n: "Adel Khiralla", u: "dola_khiralla"},
+        {n: "🎲", u: "marwvn_hassan"},
+        {n: "Zeyad Alaraby", u: "zeyad_elaraby_"},
+        {n: "𝗘𝗟 𝗟𝗢𝗟🐺", u: "wael__lol_1"},
+        {n: "Kareem Mohsen", u: "k.o.k.o.mohsen_77"},
+        {n: "حــمــدي", u: "hamdirezkkk"},
+        {n: "Dr/Mohamed👨‍⚕️", u: "_moh3med__eino_x.1"},
+        {n: "Motasem El-Abbasy", u: "_b_e_ss_o_", l: "https://linktr.ee/Motasim_"},
+        {n: "Karim Azab", u: "karim___azab"},
+        {n: "Youssef.", u: "youssefsalamah_"},
+        {n: "moaaz🖤", u: "mano_taher8"},
+        {n: "User", u: "mohamed__elashry9"},
+        {n: "Abdelrahman Ellithy", u: "elboda_ellithy"},
+        {n: "Seif", u: "seifgalal_4"},
+        {n: "E L B R E N S ☝🏻", u: "youssef_elbrens_77"},
+        {n: "Abdullah Elhariry", u: "abdullah_elhariryy"},
+        {n: "User", u: "mahmoud_atia_15"},
+        {n: "حسن شادي🖤", u: "_hassanshadi_"},
+        {n: "Mostafa Safan", u: "mostafa_s3fan"},
+        {n: "Kareem Zaghloul", u: "kareem_zaghloul_1"},
+        {n: "Fouad Bauomy", u: "fouad_bauomy"},
+        {n: "محمود", u: "mahmoud_elbatshhh"},
+        {n: "🪨", u: "_aahmedashraaff_"},
+        {n: "عَــمْــرُو", u: "amr_mohamed_3_"},
+        {n: "ÈŁQÀTÀRŶ", u: "xx_mohamed_elqatary_xx"},
+        {n: "مُورَا", u: "_ammar12__"},
+        {n: "Moaz Refat", u: "moazref3t"},
+        {n: "MOHAMEDD", u: "mohameddhaithm"},
+        {n: "Hamza Elkshawy", u: "hamza_elkshawy"},
+        {n: "samra 🥷🏻", u: "eyad_samra_"},
+        {n: "Mohamed Walid", u: "bondokk_21"},
+        {n: "Omar.Yousef", u: "omar_yousseff0"},
+        {n: "زَيـــاَد الـــنَــحــلَـــهَ🤴", u: "ziad_nahla_"},
+        {n: "Omar Mostafa", u: "abo.elabas"},
+        {n: "•مُوورڤ•", u: "_.morvvv__"},
+        {n: "𝓐𝓻𝓪𝓪𝓼𝓱🦈", u: "_mohamedelkorashy_"},
+        {n: "Ｅｌｍｅｘｉｃｉｉ", u: "omarr___salahh"},
+        {n: "Mahmoud Farouk 🦅", u: "mahmoud_mohamed.96"},
+        {n: "𝐀𝐇𝐌𝐄𝐃", u: "a7med_abdelsamd7"},
+        {n: "EL LOL", u: "3la2_hesham"},
+        {n: "Abdullah El Badry", u: "abdallah_elbadryy", l: "https://www.tiktok.com/@elbadry37"},
+        {n: "Mohamed Elbana", u: "mohamed_elbna0"},
+        {n: "Ahmed Yasser", u: "ahm2d_yass2r"},
+        {n: "𝐿𝓎𝓊𝓁𝓎😍", u: "_lyuly_"},
+        {n: "مَلك", u: "malak__gamal"},
+        {n: "Judy Ahmed", u: "judyyaahmedd__"},
+        {n: "Lobi dobi", u: "aypari_bonu22"},
+        {n: "User", u: "privado1525_"},
+        {n: "Dimitri Gogia", u: "nittentt"},
+        {n: "User", u: "li16.3"},
+        {n: "sadeen", u: "cclloosseedd4555"},
+        {n: "Lucas Pereira", u: "lucaspereira5340"},
+        {n: "User", u: "sabar_i331"},
+        {n: "aly", u: "aly.ahmed09"},
+        {n: "User", u: "noysafx"},
+        {n: "Yash Dimri", u: "dimri_yash03"}
+    ];
+
+    const grid = document.getElementById('mainGrid');
+    const stats = document.getElementById('counter');
+
+    function renderCards(data) {
+        grid.innerHTML = '';
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'user-card';
+            
+            let extraBtn = item.l ? `<a href="${item.l}" target="_blank" class="btn btn-ext">رابط إضافي</a>` : '';
+            
+            card.innerHTML = `
+                <div>
+                    <span class="name">${item.n || 'مستخدم'}</span>
+                    <span class="username">@${item.u}</span>
+                </div>
+                <div class="btn-stack">
+                    <a href="instagram://user?username=${item.u}" class="btn" onclick="openInsta('${item.u}')">فتح إنستجرام</a>
+                    ${extraBtn}
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        stats.innerText = `عدد الحسابات: ${data.length}`;
+    }
+
+    function openInsta(u) {
+        setTimeout(() => { window.location.href = "https://instagram.com/" + u; }, 500);
+    }
+
+    function doSearch() {
+        const query = document.getElementById('searchBox').value.toLowerCase();
+        const filtered = allData.filter(i => 
+            (i.n && i.n.toLowerCase().includes(query)) || 
+            i.u.toLowerCase().includes(query)
+        );
+        renderCards(filtered);
+    }
+
+    // عرض القائمة عند التحميل
+    renderCards(allData);
+</script>
+
+</body>
+</html>
+```
